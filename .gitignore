@@ -1,0 +1,14 @@
+# Суворий захист секретів і ключів — ніколи не пушити в Git
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets.json
+
+# Залежності та системні файли
+node_modules/
+__pycache__/
+.vercel/
+.DS_Store
+Thumbs.db
