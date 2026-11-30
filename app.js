@@ -1,0 +1,260 @@
+(function () {
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    try {
+      tg.setHeaderColor("#ffffff");
+      tg.setBackgroundColor("#ffffff");
+    } catch (e) {
+      // Ігноруємо на старих версіях клієнта
+    }
+  }
+
+  const catalogView = document.getElementById("catalog-view");
+  const catalogGrid = document.getElementById("catalog-grid");
+  const detailView = document.getElementById("detail-view");
+  const backBtn = document.getElementById("back-btn");
+
+  const detailGallery = document.getElementById("detail-gallery");
+  const galleryCounter = document.getElementById("gallery-counter");
+  const galleryDots = document.getElementById("gallery-dots");
+  const prevSlideBtn = document.getElementById("prev-slide-btn");
+  const nextSlideBtn = document.getElementById("next-slide-btn");
+
+  const detailTitle = document.getElementById("detail-title");
+  const detailPrice = document.getElementById("detail-price");
+  const detailTierHint = document.getElementById("detail-tier-hint");
+  const tierOptionsContainer = document.getElementById("tier-options");
+  const detailDescription = document.getElementById("detail-description");
+  const detailSpecs = document.getElementById("detail-specs");
+
+  let savedScrollY = 0;
+  let currentImagesCount = 0;
+  let currentSlideIndex = 0;
+
+  function getTiersForProduct(product) {
+    return PRICING_TIERS[product.pricingType] || PRICING_TIERS.square_round;
+  }
+
+  // Відображення сітки з 14 карток у каталозі
+  function renderCatalog() {
+    catalogGrid.innerHTML = "";
+
+    PRODUCTS.forEach((product) => {
+      const tiers = getTiersForProduct(product);
+      const basePrice = tiers[0].price;
+      const firstImage = product.images && product.images.length > 0 ? product.images[0] : "";
+
+      const card = document.createElement("article");
+      card.className = "product-card";
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+
+      card.innerHTML = `
+        <div class="product-card-image-wrap">
+          <img class="product-card-image" src="${firstImage}" alt="${product.name}" loading="lazy" />
+        </div>
+        <h3 class="product-card-title">${product.name}</h3>
+        <div class="product-card-price">${basePrice} грн / шт</div>
+      `;
+
+      card.addEventListener("click", () => {
+        openProductDetail(product);
+      });
+
+      catalogGrid.appendChild(card);
+    });
+  }
+
+  // Відкриття повноекранної картки товару
+  function openProductDetail(product) {
+    savedScrollY = window.scrollY || document.documentElement.scrollTop;
+
+    if (tg && tg.HapticFeedback) {
+      try {
+        tg.HapticFeedback.impactOccurred("light");
+      } catch (e) {}
+    }
+
+    // 1. Фотогалерея
+    const images = product.images && product.images.length > 0 ? product.images : [];
+    currentImagesCount = images.length;
+    currentSlideIndex = 0;
+
+    detailGallery.innerHTML = "";
+    galleryDots.innerHTML = "";
+
+    images.forEach((imgSrc, idx) => {
+      const slide = document.createElement("div");
+      slide.className = "gallery-slide";
+      slide.innerHTML = `<img src="${imgSrc}" alt="${product.name} — фото ${idx + 1}" />`;
+      detailGallery.appendChild(slide);
+
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "gallery-dot" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `Фото ${idx + 1}`);
+      dot.addEventListener("click", () => scrollToSlide(idx));
+      galleryDots.appendChild(dot);
+    });
+
+    const showNavControls = images.length > 1;
+    prevSlideBtn.style.display = showNavControls ? "flex" : "none";
+    nextSlideBtn.style.display = showNavControls ? "flex" : "none";
+    galleryDots.style.display = showNavControls ? "flex" : "none";
+    updateGalleryIndicators(0);
+
+    // 2. Назва
+    detailTitle.textContent = product.name;
+
+    // 3. Ціна та вибір тиражу
+    const tiers = getTiersForProduct(product);
+    tierOptionsContainer.innerHTML = "";
+
+    function selectTier(tierIndex, withHaptic) {
+      const selected = tiers[tierIndex];
+      detailPrice.textContent = `${selected.price} грн / шт`;
+      detailTierHint.textContent = `(тираж ${selected.label})`;
+
+      const buttons = tierOptionsContainer.querySelectorAll(".tier-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === tierIndex);
+      });
+
+      if (withHaptic && tg && tg.HapticFeedback) {
+        try {
+          tg.HapticFeedback.selectionChanged();
+        } catch (e) {}
+      }
+    }
+
+    tiers.forEach((tier, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tier-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `
+        <span class="tier-btn-range">${tier.label}</span>
+        <span class="tier-btn-price">${tier.price} грн/шт</span>
+      `;
+      btn.addEventListener("click", () => selectTier(idx, true));
+      tierOptionsContainer.appendChild(btn);
+    });
+
+    selectTier(0, false);
+
+    // 4. Опис
+    detailDescription.textContent = product.description;
+
+    // 5. Рівно 5 характеристик
+    detailSpecs.innerHTML = "";
+    const fiveSpecs = (product.specs || []).slice(0, 5);
+    fiveSpecs.forEach((spec) => {
+      const li = document.createElement("li");
+      li.className = "spec-item";
+      li.innerHTML = `
+        <span class="spec-label">${spec.label}</span>
+        <span class="spec-value">${spec.value}</span>
+      `;
+      detailSpecs.appendChild(li);
+    });
+
+    // Перемикаємо видимість екранів
+    catalogView.classList.add("hidden");
+    detailView.classList.remove("hidden");
+    detailView.setAttribute("aria-hidden", "false");
+    window.scrollTo(0, 0);
+    detailGallery.scrollLeft = 0;
+
+    if (tg && tg.BackButton) {
+      try {
+        tg.BackButton.show();
+      } catch (e) {}
+    }
+
+    // Додаємо стан в історію браузера для підтримки системного жесту "Назад"
+    if (window.history && window.history.pushState) {
+      window.history.pushState({ view: "detail", id: product.id }, "");
+    }
+  }
+
+  // Повернення в каталог
+  function closeProductDetail(fromPopState) {
+    if (detailView.classList.contains("hidden")) return;
+
+    detailView.classList.add("hidden");
+    detailView.setAttribute("aria-hidden", "true");
+    catalogView.classList.remove("hidden");
+
+    if (tg && tg.BackButton) {
+      try {
+        tg.BackButton.hide();
+      } catch (e) {}
+    }
+
+    window.scrollTo(0, savedScrollY);
+
+    if (!fromPopState && window.history && window.history.state && window.history.state.view === "detail") {
+      try {
+        window.history.back();
+      } catch (e) {}
+    }
+  }
+
+  function scrollToSlide(index) {
+    if (currentImagesCount <= 0) return;
+    const clamped = Math.max(0, Math.min(index, currentImagesCount - 1));
+    const slideWidth = detailGallery.clientWidth;
+    detailGallery.scrollTo({
+      left: clamped * slideWidth,
+      behavior: "smooth"
+    });
+  }
+
+  function updateGalleryIndicators(activeIndex) {
+    currentSlideIndex = activeIndex;
+    galleryCounter.textContent = `${activeIndex + 1} / ${Math.max(1, currentImagesCount)}`;
+
+    const dots = galleryDots.querySelectorAll(".gallery-dot");
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle("active", idx === activeIndex);
+    });
+  }
+
+  // Відслідковування свайпу галереї
+  detailGallery.addEventListener("scroll", () => {
+    const slideWidth = detailGallery.clientWidth;
+    if (!slideWidth) return;
+    const newIndex = Math.round(detailGallery.scrollLeft / slideWidth);
+    if (newIndex !== currentSlideIndex && newIndex >= 0 && newIndex < currentImagesCount) {
+      updateGalleryIndicators(newIndex);
+    }
+  });
+
+  prevSlideBtn.addEventListener("click", () => {
+    const target = currentSlideIndex > 0 ? currentSlideIndex - 1 : currentImagesCount - 1;
+    scrollToSlide(target);
+  });
+
+  nextSlideBtn.addEventListener("click", () => {
+    const target = currentSlideIndex < currentImagesCount - 1 ? currentSlideIndex + 1 : 0;
+    scrollToSlide(target);
+  });
+
+  backBtn.addEventListener("click", () => closeProductDetail(false));
+
+  if (tg && tg.BackButton) {
+    try {
+      tg.BackButton.onClick(() => closeProductDetail(false));
+    } catch (e) {}
+  }
+
+  window.addEventListener("popstate", () => {
+    if (!detailView.classList.contains("hidden")) {
+      closeProductDetail(true);
+    }
+  });
+
+  renderCatalog();
+})();

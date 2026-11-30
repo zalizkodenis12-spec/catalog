@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Каталог NFC карток</title>
+  <!-- Telegram WebApp SDK -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Головний екран: тільки білий фон і сітка з 14 карток товарів -->
+  <main id="catalog-view" class="catalog-view">
+    <div id="catalog-grid" class="catalog-grid"></div>
+  </main>
+
+  <!-- Повноекранна картка товару -->
+  <section id="detail-view" class="detail-view hidden" aria-hidden="true">
+    <!-- Верхня панель зі стрілкою назад -->
+    <div class="detail-topbar">
+      <button id="back-btn" class="back-btn" type="button" aria-label="Повернутися назад">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5"></path>
+          <path d="M12 19l-7-7 7-7"></path>
+        </svg>
+        <span>Назад</span>
+      </button>
+      <div id="gallery-counter" class="gallery-counter">1 / 3</div>
+    </div>
+
+    <!-- Повна фотогалерея (гортається вліво і вправо) -->
+    <div class="gallery-wrapper">
+      <div id="detail-gallery" class="detail-gallery"></div>
+
+      <!-- Стрілки для зручного гортання пальцем або мишкою -->
+      <button id="prev-slide-btn" class="gallery-nav-btn prev" type="button" aria-label="Попереднє фото">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </button>
+      <button id="next-slide-btn" class="gallery-nav-btn next" type="button" aria-label="Наступне фото">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+
+      <!-- Індикатори слайдів (крапки) -->
+      <div id="gallery-dots" class="gallery-dots"></div>
+    </div>
+
+    <!-- Контент картки товару -->
+    <div class="detail-content">
+      <h1 id="detail-title" class="detail-title"></h1>
+
+      <!-- Ціна та міні-блок вибору тиражу -->
+      <div class="pricing-card">
+        <div class="price-row">
+          <span id="detail-price" class="detail-price"></span>
+          <span id="detail-tier-hint" class="detail-tier-hint"></span>
+        </div>
+
+        <div class="tier-selector-label">Оберіть тираж карток:</div>
+        <div id="tier-options" class="tier-options"></div>
+      </div>
+
+      <!-- Опис товару -->
+      <div class="detail-section">
+        <h2 class="section-heading">Опис</h2>
+        <p id="detail-description" class="detail-description"></p>
+      </div>
+
+      <!-- Рівно 5 характеристик -->
+      <div class="detail-section">
+        <h2 class="section-heading">Характеристики</h2>
+        <ul id="detail-specs" class="detail-specs"></ul>
+      </div>
+    </div>
+  </section>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
