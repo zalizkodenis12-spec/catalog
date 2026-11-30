@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Головний екран: тільки білий фон і сітка з 14 карток товарів -->
+  <!-- Головний екран: тільки білий фон і сітка карток товарів -->
   <main id="catalog-view" class="catalog-view">
     <div id="catalog-grid" class="catalog-grid"></div>
   </main>
@@ -31,7 +31,7 @@
       <div id="gallery-counter" class="gallery-counter">1 / 3</div>
     </div>
 
-    <!-- Повна фотогалерея (гортається вліво і вправо) -->
+    <!-- Повна фотогалерея (гортається вліво і вправо, по кліку відкривається на весь екран) -->
     <div class="gallery-wrapper">
       <div id="detail-gallery" class="detail-gallery"></div>
 
@@ -79,6 +79,30 @@
       </div>
     </div>
   </section>
+
+  <!-- Повноекранний перегляд фото по кліку (Lightbox) -->
+  <div id="lightbox-modal" class="lightbox-modal hidden" aria-hidden="true">
+    <div class="lightbox-topbar">
+      <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити фото">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="lightbox-track" class="lightbox-track"></div>
+    <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Попереднє фото">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 18l-6-6 6-6"></path>
+      </svg>
+    </button>
+    <button id="lightbox-next" class="lightbox-nav next" type="button" aria-label="Наступне фото">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18l6-6-6-6"></path>
+      </svg>
+    </button>
+  </div>
 
   <script src="products.js"></script>
   <script src="app.js"></script>

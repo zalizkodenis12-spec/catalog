@@ -43,14 +43,14 @@ const WELCOME_PLAIN =
   "• зібрати більше 5★ відгуків у Google\n" +
   "• залучити підписників в Instagram і TikTok\n" +
   "• поділитися сайтом, соцмережами чи Wi-Fi в один дотик\n\n" +
-  "Тут зібрані всі 14 позицій наших NFC-карток — квадратні, круглі, прямокутні та під власний дизайн — з цінами під будь-який тираж, фотогалереєю та характеристиками.";
+  "Тут зібрані всі позиції наших NFC-карток — квадратні, круглі, прямокутні та під власний дизайн — з цінами під будь-який тираж, фотогалереєю та характеристиками.";
 
 const WELCOME_HTML =
   "Привіт, це <b>DWS Cards</b> — каталог NFC-карток, який закриває три задачі бізнесу:\n\n" +
   "• зібрати більше 5★ відгуків у Google\n" +
   "• залучити підписників в Instagram і TikTok\n" +
   "• поділитися сайтом, соцмережами чи Wi-Fi в один дотик\n\n" +
-  "Тут зібрані всі 14 позицій наших NFC-карток — квадратні, круглі, прямокутні та під власний дизайн — з цінами під будь-який тираж, фотогалереєю та характеристиками.";
+  "Тут зібрані всі позиції наших NFC-карток — квадратні, круглі, прямокутні та під власний дизайн — з цінами під будь-який тираж, фотогалереєю та характеристиками.";
 
 const SHORT_DESCRIPTION =
   "DWS Cards — каталог NFC-карток для бізнесу: відгуки Google, Instagram, TikTok, Telegram, Wi-Fi та власний дизайн.";
@@ -77,18 +77,12 @@ async function tgRequest(method, payload = {}, timeoutMs = 35000) {
 }
 
 export async function configureBotProfile() {
-  // 1. Встановлюємо текст перед кнопкою «Розпочати / Start» (зберігається на серверах Telegram 24/7)
   await tgRequest("setMyDescription", { description: WELCOME_PLAIN }, 10000);
-
-  // 2. Встановлюємо короткий опис профілю бота
   await tgRequest("setMyShortDescription", { short_description: SHORT_DESCRIPTION }, 10000);
-
-  // 3. Встановлюємо команду /start
   await tgRequest("setMyCommands", {
     commands: [{ command: "start", description: "Відкрити каталог NFC-карток" }]
   }, 10000);
 
-  // 4. Якщо вказано WEBAPP_URL — ставимо кнопку меню та захищений Webhook на Vercel
   if (/^https:\/\//i.test(WEBAPP_URL)) {
     await tgRequest("setChatMenuButton", {
       menu_button: {
@@ -107,7 +101,6 @@ export async function configureBotProfile() {
       }, 10000);
     }
   } else {
-    // Захист: якщо сторонній вебхук був кимось встановлений — очищаємо його
     const wh = await tgRequest("getWebhookInfo", {}, 10000);
     if (wh?.result?.url) {
       await tgRequest("deleteWebhook", { drop_pending_updates: false }, 10000);
@@ -147,7 +140,6 @@ async function pollLoop() {
         await handleUpdate(upd);
       }
     } else if (res && res.error_code === 409) {
-      // Якщо працює наш захищений Vercel Webhook — локальний поллінг не заважає
       delay = 10000;
     }
   } catch {

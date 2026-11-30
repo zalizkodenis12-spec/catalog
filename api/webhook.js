@@ -9,7 +9,7 @@ const WELCOME_TEXT =
   "• зібрати більше 5★ відгуків у Google\n" +
   "• залучити підписників в Instagram і TikTok\n" +
   "• поділитися сайтом, соцмережами чи Wi-Fi в один дотик\n\n" +
-  "Тут зібрані всі 14 позицій наших NFC-карток — квадратні, круглі, прямокутні та під власний дизайн — з цінами під будь-який тираж, фотогалереєю та характеристиками.";
+  "Тут зібрані всі позиції наших NFC-карток — квадратні, круглі, прямокутні та під власний дизайн — з цінами під будь-який тираж, фотогалереєю та характеристиками.";
 
 function verifyTelegramSecret(headerValue) {
   if (!headerValue || typeof headerValue !== "string") return false;
@@ -47,7 +47,6 @@ export default function handler(req, res) {
     const host = req.headers["x-forwarded-host"] || req.headers.host || "";
     const webAppUrl = host ? `https://${host}/` : "";
 
-    // Відповідаємо напряму в тілі Webhook-відповіді Telegram (токен бота на сервері взагалі не потрібен!)
     return res.status(200).json({
       method: "sendMessage",
       chat_id: chatId,

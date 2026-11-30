@@ -7,9 +7,7 @@
     try {
       tg.setHeaderColor("#ffffff");
       tg.setBackgroundColor("#ffffff");
-    } catch (e) {
-      // Ігноруємо на старих версіях клієнта
-    }
+    } catch (e) {}
   }
 
   const catalogView = document.getElementById("catalog-view");
@@ -30,15 +28,25 @@
   const detailDescription = document.getElementById("detail-description");
   const detailSpecs = document.getElementById("detail-specs");
 
+  // Повноекранний перегляд картинки (Lightbox)
+  const lightboxModal = document.getElementById("lightbox-modal");
+  const lightboxTrack = document.getElementById("lightbox-track");
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxPrev = document.getElementById("lightbox-prev");
+  const lightboxNext = document.getElementById("lightbox-next");
+
   let savedScrollY = 0;
+  let currentImages = [];
   let currentImagesCount = 0;
   let currentSlideIndex = 0;
+  let lightboxIndex = 0;
 
   function getTiersForProduct(product) {
     return PRICING_TIERS[product.pricingType] || PRICING_TIERS.square_round;
   }
 
-  // Відображення сітки з 14 карток у каталозі
+  // Відображення сітки карток у каталозі
   function renderCatalog() {
     catalogGrid.innerHTML = "";
 
@@ -80,6 +88,7 @@
 
     // 1. Фотогалерея
     const images = product.images && product.images.length > 0 ? product.images : [];
+    currentImages = images;
     currentImagesCount = images.length;
     currentSlideIndex = 0;
 
@@ -90,13 +99,18 @@
       const slide = document.createElement("div");
       slide.className = "gallery-slide";
       slide.innerHTML = `<img src="${imgSrc}" alt="${product.name} — фото ${idx + 1}" />`;
+      // По натисканню на будь-яку картинку вона відкривається повноекранно
+      slide.addEventListener("click", () => openLightbox(idx));
       detailGallery.appendChild(slide);
 
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "gallery-dot" + (idx === 0 ? " active" : "");
       dot.setAttribute("aria-label", `Фото ${idx + 1}`);
-      dot.addEventListener("click", () => scrollToSlide(idx));
+      dot.addEventListener("click", (e) => {
+        e.stopPropagation();
+        scrollToSlide(idx);
+      });
       galleryDots.appendChild(dot);
     });
 
@@ -173,14 +187,87 @@
       } catch (e) {}
     }
 
-    // Додаємо стан в історію браузера для підтримки системного жесту "Назад"
     if (window.history && window.history.pushState) {
       window.history.pushState({ view: "detail", id: product.id }, "");
     }
   }
 
+  // Повноекранне відкриття фото (Lightbox)
+  function openLightbox(startIndex) {
+    if (!currentImages.length) return;
+    lightboxTrack.innerHTML = "";
+
+    currentImages.forEach((imgSrc, idx) => {
+      const slide = document.createElement("div");
+      slide.className = "lightbox-slide";
+      slide.innerHTML = `<img src="${imgSrc}" alt="Фото ${idx + 1}" />`;
+      slide.addEventListener("click", (e) => {
+        if (e.target === slide) closeLightbox();
+      });
+      lightboxTrack.appendChild(slide);
+    });
+
+    const showNav = currentImages.length > 1;
+    lightboxPrev.style.display = showNav ? "flex" : "none";
+    lightboxNext.style.display = showNav ? "flex" : "none";
+
+    lightboxModal.classList.remove("hidden");
+    lightboxModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    requestAnimationFrame(() => {
+      const w = lightboxTrack.clientWidth;
+      lightboxTrack.scrollTo({ left: startIndex * w, behavior: "instant" });
+      updateLightboxCounter(startIndex);
+    });
+  }
+
+  function closeLightbox() {
+    if (lightboxModal.classList.contains("hidden")) return;
+    lightboxModal.classList.add("hidden");
+    lightboxModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    // Синхронізуємо слайд у картці з тим, на якому зупинились у повноекранному режимі
+    scrollToSlide(lightboxIndex);
+  }
+
+  function updateLightboxCounter(idx) {
+    lightboxIndex = idx;
+    lightboxCounter.textContent = `${idx + 1} / ${Math.max(1, currentImages.length)}`;
+  }
+
+  function scrollToLightboxSlide(idx) {
+    if (!currentImages.length) return;
+    const clamped = Math.max(0, Math.min(idx, currentImages.length - 1));
+    const w = lightboxTrack.clientWidth;
+    lightboxTrack.scrollTo({ left: clamped * w, behavior: "smooth" });
+  }
+
+  lightboxTrack.addEventListener("scroll", () => {
+    const w = lightboxTrack.clientWidth;
+    if (!w) return;
+    const idx = Math.round(lightboxTrack.scrollLeft / w);
+    if (idx !== lightboxIndex && idx >= 0 && idx < currentImages.length) {
+      updateLightboxCounter(idx);
+    }
+  });
+
+  lightboxClose.addEventListener("click", closeLightbox);
+  lightboxPrev.addEventListener("click", () => {
+    const target = lightboxIndex > 0 ? lightboxIndex - 1 : currentImages.length - 1;
+    scrollToLightboxSlide(target);
+  });
+  lightboxNext.addEventListener("click", () => {
+    const target = lightboxIndex < currentImages.length - 1 ? lightboxIndex + 1 : 0;
+    scrollToLightboxSlide(target);
+  });
+
   // Повернення в каталог
   function closeProductDetail(fromPopState) {
+    if (!lightboxModal.classList.contains("hidden")) {
+      closeLightbox();
+      return;
+    }
     if (detailView.classList.contains("hidden")) return;
 
     detailView.classList.add("hidden");
@@ -251,6 +338,10 @@
   }
 
   window.addEventListener("popstate", () => {
+    if (!lightboxModal.classList.contains("hidden")) {
+      closeLightbox();
+      return;
+    }
     if (!detailView.classList.contains("hidden")) {
       closeProductDetail(true);
     }
