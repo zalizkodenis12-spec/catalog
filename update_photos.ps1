@@ -1,5 +1,6 @@
 ﻿$ErrorActionPreference = "Stop"
 $projectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+Set-Location $projectDir
 $photosDir = Join-Path $projectDir "photos"
 $productsFile = Join-Path $projectDir "products.js"
 
@@ -32,4 +33,19 @@ $content = [System.IO.File]::ReadAllText($productsFile, [System.Text.Encoding]::
 }
 
 [System.IO.File]::WriteAllText($productsFile, $content, [System.Text.Encoding]::UTF8)
-Write-Host "Готово! Всі фотографії з папок card-01 .. card-14 підключено до каталогу." -ForegroundColor Green
+Write-Host "1. Всі фотографії з папок card-01 .. card-14 підключено до каталогу!" -ForegroundColor Green
+
+# Автоматична відправка на GitHub (щоб Vercel сам оновив сайт)
+try {
+    git add .
+    $status = git status --porcelain
+    if ($status) {
+        git commit -m "Update product photos and catalog"
+        git push origin main
+        Write-Host "2. Зміни автоматично відправлено на GitHub (Vercel оновить сайт за ~15 сек)!" -ForegroundColor Cyan
+    } else {
+        Write-Host "2. Нових змін для відправки на GitHub немає." -ForegroundColor Yellow
+    }
+} catch {
+    Write-Host "Увага: локально фото оновлено, але не вдалося запушити на GitHub: $_" -ForegroundColor Yellow
+}
