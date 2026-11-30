@@ -2,7 +2,7 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Каталог NFC карток</title>
   <!-- Telegram WebApp SDK -->
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -77,19 +77,35 @@
         <h2 class="section-heading">Характеристики</h2>
         <ul id="detail-specs" class="detail-specs"></ul>
       </div>
+
+      <!-- Блок наявності в самому низу під характеристиками -->
+      <div id="detail-stock-box" class="detail-stock-box">Є в наявності</div>
     </div>
   </section>
 
-  <!-- Повноекранний перегляд фото по кліку (Lightbox) -->
+  <!-- Повноекранний перегляд фото по кліку з можливістю приближати і віддаляти (Lightbox) -->
   <div id="lightbox-modal" class="lightbox-modal hidden" aria-hidden="true">
     <div class="lightbox-topbar">
       <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
-      <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити фото">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
+      <div class="lightbox-controls">
+        <button id="lightbox-zoom-out" class="lightbox-ctrl-btn" type="button" aria-label="Віддалити">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <button id="lightbox-zoom-in" class="lightbox-ctrl-btn" type="button" aria-label="Наблизити">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+        </button>
+        <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Закрити фото">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
     </div>
     <div id="lightbox-track" class="lightbox-track"></div>
     <button id="lightbox-prev" class="lightbox-nav prev" type="button" aria-label="Попереднє фото">

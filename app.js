@@ -27,12 +27,15 @@
   const tierOptionsContainer = document.getElementById("tier-options");
   const detailDescription = document.getElementById("detail-description");
   const detailSpecs = document.getElementById("detail-specs");
+  const detailStockBox = document.getElementById("detail-stock-box");
 
-  // Повноекранний перегляд картинки (Lightbox)
+  // Повноекранний перегляд картинки з зумом (Lightbox)
   const lightboxModal = document.getElementById("lightbox-modal");
   const lightboxTrack = document.getElementById("lightbox-track");
   const lightboxCounter = document.getElementById("lightbox-counter");
   const lightboxClose = document.getElementById("lightbox-close");
+  const lightboxZoomIn = document.getElementById("lightbox-zoom-in");
+  const lightboxZoomOut = document.getElementById("lightbox-zoom-out");
   const lightboxPrev = document.getElementById("lightbox-prev");
   const lightboxNext = document.getElementById("lightbox-next");
 
@@ -41,6 +44,19 @@
   let currentImagesCount = 0;
   let currentSlideIndex = 0;
   let lightboxIndex = 0;
+
+  // Стан масштабування (Pinch-to-Zoom & Pan)
+  let zoomScale = 1;
+  let panX = 0;
+  let panY = 0;
+  let pinchStartDist = 0;
+  let pinchStartScale = 1;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let startPanX = 0;
+  let startPanY = 0;
+  let isPanning = false;
+  let lastTapTime = 0;
 
   function getTiersForProduct(product) {
     return PRICING_TIERS[product.pricingType] || PRICING_TIERS.square_round;
@@ -99,7 +115,6 @@
       const slide = document.createElement("div");
       slide.className = "gallery-slide";
       slide.innerHTML = `<img src="${imgSrc}" alt="${product.name} — фото ${idx + 1}" />`;
-      // По натисканню на будь-яку картинку вона відкривається повноекранно
       slide.addEventListener("click", () => openLightbox(idx));
       detailGallery.appendChild(slide);
 
@@ -174,6 +189,11 @@
       detailSpecs.appendChild(li);
     });
 
+    // 6. Статус наявності в самому низу під характеристиками
+    const isInStock = product.inStock !== false;
+    detailStockBox.textContent = isInStock ? "Є в наявності" : "Немає в наявності";
+    detailStockBox.classList.toggle("out-of-stock", !isInStock);
+
     // Перемикаємо видимість екранів
     catalogView.classList.add("hidden");
     detailView.classList.remove("hidden");
@@ -192,17 +212,58 @@
     }
   }
 
+  // Отримання поточної активної картинки в Lightbox
+  function getActiveLightboxImage() {
+    const slides = lightboxTrack.querySelectorAll(".lightbox-slide img");
+    return slides[lightboxIndex] || null;
+  }
+
+  function applyZoomTransform() {
+    const img = getActiveLightboxImage();
+    if (!img) return;
+    if (zoomScale <= 1.02) {
+      zoomScale = 1;
+      panX = 0;
+      panY = 0;
+      lightboxTrack.classList.remove("zoomed");
+    } else {
+      lightboxTrack.classList.add("zoomed");
+    }
+    img.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${zoomScale})`;
+  }
+
+  function resetZoom() {
+    zoomScale = 1;
+    panX = 0;
+    panY = 0;
+    lightboxTrack.classList.remove("zoomed");
+    const imgs = lightboxTrack.querySelectorAll(".lightbox-slide img");
+    imgs.forEach((img) => {
+      img.style.transform = "translate3d(0px, 0px, 0) scale(1)";
+    });
+  }
+
+  function setZoomLevel(newScale) {
+    zoomScale = Math.max(1, Math.min(4, newScale));
+    if (zoomScale === 1) {
+      panX = 0;
+      panY = 0;
+    }
+    applyZoomTransform();
+  }
+
   // Повноекранне відкриття фото (Lightbox)
   function openLightbox(startIndex) {
     if (!currentImages.length) return;
     lightboxTrack.innerHTML = "";
+    resetZoom();
 
     currentImages.forEach((imgSrc, idx) => {
       const slide = document.createElement("div");
       slide.className = "lightbox-slide";
       slide.innerHTML = `<img src="${imgSrc}" alt="Фото ${idx + 1}" />`;
       slide.addEventListener("click", (e) => {
-        if (e.target === slide) closeLightbox();
+        if (e.target === slide && zoomScale === 1) closeLightbox();
       });
       lightboxTrack.appendChild(slide);
     });
@@ -224,26 +285,31 @@
 
   function closeLightbox() {
     if (lightboxModal.classList.contains("hidden")) return;
+    resetZoom();
     lightboxModal.classList.add("hidden");
     lightboxModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    // Синхронізуємо слайд у картці з тим, на якому зупинились у повноекранному режимі
     scrollToSlide(lightboxIndex);
   }
 
   function updateLightboxCounter(idx) {
+    if (idx !== lightboxIndex) {
+      resetZoom();
+    }
     lightboxIndex = idx;
     lightboxCounter.textContent = `${idx + 1} / ${Math.max(1, currentImages.length)}`;
   }
 
   function scrollToLightboxSlide(idx) {
     if (!currentImages.length) return;
+    resetZoom();
     const clamped = Math.max(0, Math.min(idx, currentImages.length - 1));
     const w = lightboxTrack.clientWidth;
     lightboxTrack.scrollTo({ left: clamped * w, behavior: "smooth" });
   }
 
   lightboxTrack.addEventListener("scroll", () => {
+    if (zoomScale > 1) return;
     const w = lightboxTrack.clientWidth;
     if (!w) return;
     const idx = Math.round(lightboxTrack.scrollLeft / w);
@@ -251,6 +317,84 @@
       updateLightboxCounter(idx);
     }
   });
+
+  // Підтримка Pinch-to-Zoom двома пальцями, переміщення та подвійного тапу
+  function getTouchDist(t1, t2) {
+    const dx = t1.clientX - t2.clientX;
+    const dy = t1.clientY - t2.clientY;
+    return Math.hypot(dx, dy);
+  }
+
+  lightboxTrack.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 2) {
+        isPanning = false;
+        pinchStartDist = getTouchDist(e.touches[0], e.touches[1]);
+        pinchStartScale = zoomScale;
+      } else if (e.touches.length === 1) {
+        const now = Date.now();
+        if (now - lastTapTime < 280) {
+          // Подвійний тап — наближення / віддалення
+          e.preventDefault();
+          setZoomLevel(zoomScale > 1 ? 1 : 2.5);
+          lastTapTime = 0;
+          return;
+        }
+        lastTapTime = now;
+
+        if (zoomScale > 1) {
+          isPanning = true;
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          startPanX = panX;
+          startPanY = panY;
+        }
+      }
+    },
+    { passive: false }
+  );
+
+  lightboxTrack.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length === 2 && pinchStartDist > 0) {
+        e.preventDefault();
+        const dist = getTouchDist(e.touches[0], e.touches[1]);
+        const ratio = dist / pinchStartDist;
+        setZoomLevel(pinchStartScale * ratio);
+      } else if (e.touches.length === 1 && isPanning && zoomScale > 1) {
+        e.preventDefault();
+        panX = startPanX + (e.touches[0].clientX - dragStartX);
+        panY = startPanY + (e.touches[0].clientY - dragStartY);
+        applyZoomTransform();
+      }
+    },
+    { passive: false }
+  );
+
+  lightboxTrack.addEventListener("touchend", (e) => {
+    if (e.touches.length < 2) {
+      pinchStartDist = 0;
+    }
+    if (e.touches.length === 0) {
+      isPanning = false;
+    }
+  });
+
+  // Колесо мишки та кнопки + / - для зуму
+  lightboxTrack.addEventListener(
+    "wheel",
+    (e) => {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 0.35 : -0.35;
+      setZoomLevel(zoomScale + delta);
+    },
+    { passive: false }
+  );
+
+  lightboxZoomIn.addEventListener("click", () => setZoomLevel(zoomScale + 0.6));
+  lightboxZoomOut.addEventListener("click", () => setZoomLevel(zoomScale - 0.6));
 
   lightboxClose.addEventListener("click", closeLightbox);
   lightboxPrev.addEventListener("click", () => {
@@ -309,7 +453,6 @@
     });
   }
 
-  // Відслідковування свайпу галереї
   detailGallery.addEventListener("scroll", () => {
     const slideWidth = detailGallery.clientWidth;
     if (!slideWidth) return;

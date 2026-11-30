@@ -1,9 +1,6 @@
-// Каталог NFC-карток
-// Порядок позицій: спочатку всі квадратні (починаючи зі стандартної синьої Google та Instagram), далі всі прямокутні, і в кінці кругла.
-// Типи цінових сіток (тиражів):
-// 1) "square_round" — Кругла або квадратна картка: 1-19 шт -> 250 грн, 20-99 шт -> 200 грн, 100+ шт -> 150 грн
-// 2) "rect_standard" — Стандартна прямокутна картка: 1-19 шт -> 200 грн, 20-99 шт -> 175 грн, 100+ шт -> 150 грн
-// 3) "rect_google_special" — Окрема прямокутна картка «Будемо вдячні за відгук у Google»: 1-39 шт -> 100 грн, 40+ шт -> 80 грн
+// Каталог із 14 реальних позицій NFC-карток
+// Порядок позицій: спочатку всі квадратні (Google синя -> Instagram -> TikTok -> інші квадратні), далі всі прямокутні, і в кінці кругла.
+// Поле inStock: true -> показує "Є в наявності", false -> показує "Немає в наявності" внизу картки товару під характеристиками.
 
 const PRICING_TIERS = {
   square_round: [
@@ -24,13 +21,14 @@ const PRICING_TIERS = {
 
 const PRODUCTS = [
   // ==========================================
-  // 1. КВАДРАТНІ КАРТКИ
+  // 1. КВАДРАТНІ КАРТКИ (9 позицій)
   // ==========================================
   {
     id: 1,
     folder: "card-01",
     name: "NFC карточка під відгуки Google квадратна (синьо-біла)",
     pricingType: "square_round",
+    inStock: true,
     images: [
       "photos/card-01/1.jpg",
       "photos/card-01/2.jpg",
@@ -56,6 +54,7 @@ const PRODUCTS = [
     folder: "card-02",
     name: "NFC карточка під Instagram квадратна",
     pricingType: "square_round",
+    inStock: true,
     images: [
       "photos/card-02/1.jpg",
       "photos/card-02/2.jpg",
@@ -75,12 +74,37 @@ const PRODUCTS = [
   {
     id: 3,
     folder: "card-03",
-    name: "NFC карточка під Instagram квадратна з QR-кодом",
+    name: "NFC карточка під TikTok квадратна",
     pricingType: "square_round",
+    inStock: true,
     images: [
       "photos/card-03/1.jpg",
       "photos/card-03/2.jpg",
-      "photos/card-03/3.jpg"
+      "photos/card-03/3.jpg",
+      "photos/card-03/4.jpg",
+      "photos/card-03/5.jpg",
+      "photos/card-03/6.jpg"
+    ],
+    description:
+      "Живий трафік для вашого TikTok прямо з офлайн-точки. Коли клієнт бачить стильну картку на стійці чи столі, спрацьовує природна цікавість подивитися ваші ролики — один дотик телефоном одразу відкриває ваш акаунт у додатку. Особливо круто заходить у кав'ярнях, барбершопах, шоурумах, салонах та молодіжних закладах, де гості охоче підписуються і ставлять лайки.",
+    specs: [
+      { label: "Форма та розмір", value: "Квадратна, 12 × 12 см із заокругленими краями" },
+      { label: "Матеріал основи", value: "Міцний акрил товщиною 3 мм" },
+      { label: "Покриття та друк", value: "Наліпка з ламінованого оракалу" },
+      { label: "Вбудований чип", value: "NFC ISO 14443-4 (1000–8000 байт)" },
+      { label: "Кріплення ззаду", value: "Двосторонній тонкий скотч 3M 9448A" }
+    ]
+  },
+  {
+    id: 4,
+    folder: "card-04",
+    name: "NFC карточка під Instagram квадратна з QR-кодом",
+    pricingType: "square_round",
+    inStock: true,
+    images: [
+      "photos/card-04/1.jpg",
+      "photos/card-04/2.jpg",
+      "photos/card-04/3.jpg"
     ],
     description:
       "Універсальне рішення для закладів, де важливо охопити абсолютно кожного гостя. Хтось любить прикласти телефон у дотик, а комусь звичніше навести камеру з відстані — тут обидва варіанти завжди перед очима. Виглядає стильно й сучасно в салонах краси, шоурумах, кав'ярнях та фотозонах, де клієнти найчастіше дістають смартфон.",
@@ -93,18 +117,19 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 4,
-    folder: "card-04",
+    id: 5,
+    folder: "card-05",
     name: "NFC карточка під відгуки Google квадратна (чорно-біла)",
     pricingType: "square_round",
+    inStock: true,
     images: [
-      "photos/card-04/1.jpg",
-      "photos/card-04/2.jpg",
-      "photos/card-04/3.jpg",
-      "photos/card-04/4.jpg",
-      "photos/card-04/5.jpg",
-      "photos/card-04/6.jpg",
-      "photos/card-04/7.jpg"
+      "photos/card-05/1.jpg",
+      "photos/card-05/2.jpg",
+      "photos/card-05/3.jpg",
+      "photos/card-05/4.jpg",
+      "photos/card-05/5.jpg",
+      "photos/card-05/6.jpg",
+      "photos/card-05/7.jpg"
     ],
     description:
       "Створена для інтер'єрів, де строгий стиль і мінімалізм на першому місці. Контрастне чорно-біле оформлення не вибивається із загального дизайну закладу, але завдяки яскравим золотим зіркам і знаку Google одразу притягує погляд клієнта. Допомагає стабільно піднімати рейтинг компанії на картах і обходити конкурентів у видачі.",
@@ -117,19 +142,20 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 5,
-    folder: "card-05",
+    id: 6,
+    folder: "card-06",
     name: "NFC карточка під відгуки Google квадратна (чорна)",
     pricingType: "square_round",
+    inStock: true,
     images: [
-      "photos/card-05/1.jpg",
-      "photos/card-05/2.jpg",
-      "photos/card-05/3.jpg",
-      "photos/card-05/4.jpg",
-      "photos/card-05/5.jpg",
-      "photos/card-05/6.jpg",
-      "photos/card-05/7.jpg",
-      "photos/card-05/8.jpg"
+      "photos/card-06/1.jpg",
+      "photos/card-06/2.jpg",
+      "photos/card-06/3.jpg",
+      "photos/card-06/4.jpg",
+      "photos/card-06/5.jpg",
+      "photos/card-06/6.jpg",
+      "photos/card-06/7.jpg",
+      "photos/card-06/8.jpg"
     ],
     description:
       "Преміальний темний варіант, який ідеально лягає на дерев'яні, кам'яні чи темні стільниці у барбершопах, ресторанах, лаунж-барах та студіях. Виглядає солідно, не збирає помітних слідів від рук і працює безвідмовно роками без жодних батарейок чи налаштувань — просто приклеїли один раз, і вона щодня працює на вашу репутацію.",
@@ -142,15 +168,16 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 6,
-    folder: "card-06",
+    id: 7,
+    folder: "card-07",
     name: "NFC карточка під відгуки Google квадратна біла",
     pricingType: "square_round",
+    inStock: true,
     images: [
-      "photos/card-06/1.jpg",
-      "photos/card-06/2.jpg",
-      "photos/card-06/3.jpg",
-      "photos/card-06/4.jpg"
+      "photos/card-07/1.jpg",
+      "photos/card-07/2.jpg",
+      "photos/card-07/3.jpg",
+      "photos/card-07/4.jpg"
     ],
     description:
       "Найбільш лаконічний світлий дизайн без зайвих деталей — тільки впізнаваний символ Google, п'ять зірок і короткий заклик поділитися враженнями. Чудово вписується у світлі інтер'єри клінік, стоматологій, б'юті-студій, готелів та сучасних офісів, де цінують чистоту простору й ненав'язливий сервіс.",
@@ -163,14 +190,15 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 7,
-    folder: "card-07",
+    id: 8,
+    folder: "card-08",
     name: "NFC карточка під відгуки Google квадратна з QR-кодом",
     pricingType: "square_round",
+    inStock: true,
     images: [
-      "photos/card-07/1.jpg",
-      "photos/card-07/2.jpg",
-      "photos/card-07/3.jpg"
+      "photos/card-08/1.jpg",
+      "photos/card-08/2.jpg",
+      "photos/card-08/3.jpg"
     ],
     description:
       "Поєднує два найзручніші способи залишити відгук на одній панелі: миттєвий дотик смартфоном або сканування камерою. Завдяки цьому ви не втрачаєте жодного відгуку — навіть якщо клієнт ніколи раніше не користувався безконтактними мітками або тримає телефон у товстому чохлі-гаманці.",
@@ -183,18 +211,18 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 8,
-    folder: "card-08",
+    id: 9,
+    folder: "card-09",
     name: "NFC карточка під відгуки Google квадратна (англомовна)",
     pricingType: "square_round",
+    inStock: true,
     images: [
-      "photos/card-08/1.jpg",
-      "photos/card-08/2.jpg",
-      "photos/card-08/3.jpg",
-      "photos/card-08/4.jpg",
-      "photos/card-08/5.jpg",
-      "photos/card-08/6.jpg",
-      "photos/card-08/7.jpg"
+      "photos/card-09/1.jpg",
+      "photos/card-09/2.jpg",
+      "photos/card-09/3.jpg",
+      "photos/card-09/4.jpg",
+      "photos/card-09/5.jpg",
+      "photos/card-09/6.jpg"
     ],
     description:
       "Ідеальний вибір для готелів, туристичних локацій, ресторанів у центрі міста та бізнесів, які працюють на міжнародний ринок або часто приймають іноземних гостей. Зрозумілий англомовний заклик одразу підказує відвідувачу, що достатньо одного дотику телефоном, щоб оцінити ваш сервіс.",
@@ -208,21 +236,22 @@ const PRODUCTS = [
   },
 
   // ==========================================
-  // 2. ПРЯМОКУТНІ КАРТКИ
+  // 2. ПРЯМОКУТНІ КАРТКИ (4 позиції)
   // ==========================================
   {
-    id: 9,
-    folder: "card-09",
+    id: 10,
+    folder: "card-10",
     name: "NFC карточка «Будемо вдячні за відгук у Google» прямокутна",
     pricingType: "rect_google_special",
+    inStock: true,
     images: [
-      "photos/card-09/1.jpg",
-      "photos/card-09/2.jpg",
-      "photos/card-09/3.jpg",
-      "photos/card-09/4.jpg",
-      "photos/card-09/5.jpg",
-      "photos/card-09/6.jpg",
-      "photos/card-09/7.jpg"
+      "photos/card-10/1.jpg",
+      "photos/card-10/2.jpg",
+      "photos/card-10/3.jpg",
+      "photos/card-10/4.jpg",
+      "photos/card-10/5.jpg",
+      "photos/card-10/6.jpg",
+      "photos/card-10/7.jpg"
     ],
     description:
       "Найпрактичніша позиція для масштабування: коли хочеться поставити мітку для відгуків не тільки на одній касі, а на кожному столику, біля кожного крісла майстра, у кожному номері або видати всій команді офіціантів та кур'єрів. Мінімум витрат — максимум охоплення клієнтів у кожній точці контакту.",
@@ -235,18 +264,19 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 10,
-    folder: "card-10",
+    id: 11,
+    folder: "card-11",
     name: "NFC карточка під Instagram прямокутна",
     pricingType: "rect_standard",
+    inStock: true,
     images: [
-      "photos/card-10/1.jpg",
-      "photos/card-10/2.jpg",
-      "photos/card-10/3.jpg",
-      "photos/card-10/4.jpg",
-      "photos/card-10/5.jpg",
-      "photos/card-10/6.jpg",
-      "photos/card-10/7.jpg"
+      "photos/card-11/1.jpg",
+      "photos/card-11/2.jpg",
+      "photos/card-11/3.jpg",
+      "photos/card-11/4.jpg",
+      "photos/card-11/5.jpg",
+      "photos/card-11/6.jpg",
+      "photos/card-11/7.jpg"
     ],
     description:
       "Яскрава та компактна картка, яку однаково зручно і закріпити на робочому місці чи касі, і тримати під рукою, щоб особисто запропонувати клієнту підписатися на ваш Instagram після вдалої покупки чи процедури. Живий візуал з фірмовими хвилями одразу чіпляє око і викликає бажання прикласти смартфон.",
@@ -259,18 +289,19 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 11,
-    folder: "card-11",
+    id: 12,
+    folder: "card-12",
     name: "NFC карточка під відгуки Google прямокутна («Залиште нам відгук»)",
     pricingType: "rect_standard",
+    inStock: true,
     images: [
-      "photos/card-11/1.jpg",
-      "photos/card-11/2.jpg",
-      "photos/card-11/3.jpg",
-      "photos/card-11/4.jpg",
-      "photos/card-11/5.jpg",
-      "photos/card-11/6.jpg",
-      "photos/card-11/7.jpg"
+      "photos/card-12/1.jpg",
+      "photos/card-12/2.jpg",
+      "photos/card-12/3.jpg",
+      "photos/card-12/4.jpg",
+      "photos/card-12/5.jpg",
+      "photos/card-12/6.jpg",
+      "photos/card-12/7.jpg"
     ],
     description:
       "Зручний кишеньковий і настільний формат із чітким акцентом на 5 зірок. Її легко подати гостю разом із чеком, вкласти в папку рахунку або закріпити на невеликій поверхні біля терміналу оплати, де у людини вже в руках розблокований смартфон — саме в цей момент клієнти залишають відгуки найохочіше.",
@@ -283,16 +314,17 @@ const PRODUCTS = [
     ]
   },
   {
-    id: 12,
-    folder: "card-12",
+    id: 13,
+    folder: "card-13",
     name: "NFC карточка під відгуки Google прямокутна біла",
     pricingType: "rect_standard",
+    inStock: true,
     images: [
-      "photos/card-12/1.jpg",
-      "photos/card-12/2.jpg",
-      "photos/card-12/3.jpg",
-      "photos/card-12/4.jpg",
-      "photos/card-12/5.jpg"
+      "photos/card-13/1.jpg",
+      "photos/card-13/2.jpg",
+      "photos/card-13/3.jpg",
+      "photos/card-13/4.jpg",
+      "photos/card-13/5.jpg"
     ],
     description:
       "Чистий мінімалістичний варіант для тих, хто не любить перевантажених макетів. Займає мінімум місця на столі чи стійці адміністратора, виглядає охайно і водночас миттєво виконує свою головну задачу — переводить задоволеного гостя прямо на сторінку відгуків вашої компанії.",
@@ -306,18 +338,19 @@ const PRODUCTS = [
   },
 
   // ==========================================
-  // 3. КРУГЛА КАРТКА
+  // 3. КРУГЛА КАРТКА (1 позиція)
   // ==========================================
   {
-    id: 13,
-    folder: "card-13",
+    id: 14,
+    folder: "card-14",
     name: "NFC карточка під відгуки Google кругла",
     pricingType: "square_round",
+    inStock: true,
     images: [
-      "photos/card-13/1.jpg",
-      "photos/card-13/2.jpg",
-      "photos/card-13/3.jpg",
-      "photos/card-13/4.jpg"
+      "photos/card-14/1.jpg",
+      "photos/card-14/2.jpg",
+      "photos/card-14/3.jpg",
+      "photos/card-14/4.jpg"
     ],
     description:
       "Нестандартна кругла форма з яскравим фірмовим кільцем Google одразу виділяється серед звичних прямокутних табличок і візиток. Гостям чисто візуально цікаво прикласти до неї телефон, тому вона чудово працює на барних стійках, кавових острівцях та столиках очікування.",
