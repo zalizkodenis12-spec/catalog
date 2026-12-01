@@ -100,7 +100,7 @@ const PRODUCTS = [
     folder: "card-04",
     name: "NFC карточка під Instagram квадратна з QR-кодом",
     pricingType: "square_round",
-    inStock: true,
+    inStock: false,
     images: [
       "photos/card-04/1.jpg",
       "photos/card-04/2.jpg",
