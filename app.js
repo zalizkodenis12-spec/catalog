@@ -190,9 +190,14 @@
     });
 
     // 6. Статус наявності в самому низу під характеристиками
-    const isInStock = product.inStock !== false;
-    detailStockBox.textContent = isInStock ? "Є в наявності" : "Немає в наявності";
-    detailStockBox.classList.toggle("out-of-stock", !isInStock);
+    if (product.stockText) {
+      detailStockBox.textContent = product.stockText;
+      detailStockBox.classList.toggle("out-of-stock", product.inStock === false);
+    } else {
+      const isInStock = product.inStock !== false;
+      detailStockBox.textContent = isInStock ? "Є в наявності" : "Немає в наявності";
+      detailStockBox.classList.toggle("out-of-stock", !isInStock);
+    }
 
     // Перемикаємо видимість екранів
     catalogView.classList.add("hidden");
