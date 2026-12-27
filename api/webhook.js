@@ -9,11 +9,11 @@ const userLangCache = new Map();
 
 const TEXTS = {
   chooseInitial:
-    "🌐 <b>Оберіть мову / Choose your language</b>\n\n" +
+    "<b>Оберіть мову / Choose your language</b>\n\n" +
     "Надалі ви завжди зможете змінити мову командою /language",
   changeLang: {
-    uk: "🌐 На яку мову ви хочете змінити програму?",
-    en: "🌐 Which language would you like to switch the app to?"
+    uk: "На яку мову ви хочете змінити програму?",
+    en: "Which language would you like to switch the app to?"
   },
   welcome: {
     uk:
@@ -42,8 +42,8 @@ const TEXTS = {
 const LANG_KEYBOARD = {
   inline_keyboard: [
     [
-      { text: "🇺🇦 Ua", callback_data: "lang_uk" },
-      { text: "🇬🇧 En", callback_data: "lang_en" }
+      { text: "Ua", callback_data: "lang_uk" },
+      { text: "En", callback_data: "lang_en" }
     ]
   ]
 };
