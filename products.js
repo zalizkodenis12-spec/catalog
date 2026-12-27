@@ -24,19 +24,19 @@ const PRICING_TIERS = {
       "label": "1–19 шт",
       "label_en": "1–19 pcs",
       "price": 200,
-      "price_usd": 5
+      "price_usd": 4.5
     },
     {
       "label": "20–99 шт",
       "label_en": "20–99 pcs",
       "price": 175,
-      "price_usd": 4.2
+      "price_usd": 3.5
     },
     {
       "label": "100+ шт",
       "label_en": "100+ pcs",
       "price": 150,
-      "price_usd": 3.5
+      "price_usd": 2.5
     }
   ],
   "rect_google_special": [
