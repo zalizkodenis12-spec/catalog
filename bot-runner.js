@@ -80,7 +80,10 @@ export async function configureBotProfile() {
   await tgRequest("setMyDescription", { description: WELCOME_PLAIN }, 10000);
   await tgRequest("setMyShortDescription", { short_description: SHORT_DESCRIPTION }, 10000);
   await tgRequest("setMyCommands", {
-    commands: [{ command: "start", description: "Відкрити каталог NFC-карток" }]
+    commands: [
+      { command: "start", description: "Відкрити каталог / Open catalog" },
+      { command: "language", description: "Змінити мову / Change language" }
+    ]
   }, 10000);
 
   if (/^https:\/\//i.test(WEBAPP_URL)) {
@@ -96,7 +99,7 @@ export async function configureBotProfile() {
       await tgRequest("setWebhook", {
         url: `${WEBAPP_URL}/api/webhook`,
         secret_token: WEBHOOK_SECRET,
-        allowed_updates: ["message"],
+        allowed_updates: ["message", "callback_query"],
         drop_pending_updates: false
       }, 10000);
     }

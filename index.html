@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <!-- Головний екран: тільки білий фон і сітка карток товарів -->
@@ -26,7 +26,7 @@
           <path d="M19 12H5"></path>
           <path d="M12 19l-7-7 7-7"></path>
         </svg>
-        <span>Назад</span>
+        <span id="back-btn-label">Назад</span>
       </button>
       <div id="gallery-counter" class="gallery-counter">1 / 3</div>
     </div>
@@ -62,19 +62,19 @@
           <span id="detail-tier-hint" class="detail-tier-hint"></span>
         </div>
 
-        <div class="tier-selector-label">Оберіть тираж карток:</div>
+        <div id="tier-selector-label" class="tier-selector-label">Оберіть тираж карток:</div>
         <div id="tier-options" class="tier-options"></div>
       </div>
 
       <!-- Опис товару -->
       <div class="detail-section">
-        <h2 class="section-heading">Опис</h2>
+        <h2 id="desc-heading" class="section-heading">Опис</h2>
         <p id="detail-description" class="detail-description"></p>
       </div>
 
       <!-- Рівно 5 характеристик -->
       <div class="detail-section">
-        <h2 class="section-heading">Характеристики</h2>
+        <h2 id="specs-heading" class="section-heading">Характеристики</h2>
         <ul id="detail-specs" class="detail-specs"></ul>
       </div>
 
@@ -120,7 +120,7 @@
     </button>
   </div>
 
-  <script src="products.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="products.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

@@ -1,17 +1,57 @@
 const PRICING_TIERS = {
-  square_round: [
-    { label: "1–19 шт", price: 250 },
-    { label: "20–99 шт", price: 200 },
-    { label: "100+ шт", price: 150 }
+  "square_round": [
+    {
+      "label": "1–19 шт",
+      "label_en": "1–19 pcs",
+      "price": 250,
+      "price_usd": 6
+    },
+    {
+      "label": "20–99 шт",
+      "label_en": "20–99 pcs",
+      "price": 200,
+      "price_usd": 5
+    },
+    {
+      "label": "100+ шт",
+      "label_en": "100+ pcs",
+      "price": 150,
+      "price_usd": 3.5
+    }
   ],
-  rect_standard: [
-    { label: "1–19 шт", price: 200 },
-    { label: "20–99 шт", price: 175 },
-    { label: "100+ шт", price: 150 }
+  "rect_standard": [
+    {
+      "label": "1–19 шт",
+      "label_en": "1–19 pcs",
+      "price": 200,
+      "price_usd": 5
+    },
+    {
+      "label": "20–99 шт",
+      "label_en": "20–99 pcs",
+      "price": 175,
+      "price_usd": 4.2
+    },
+    {
+      "label": "100+ шт",
+      "label_en": "100+ pcs",
+      "price": 150,
+      "price_usd": 3.5
+    }
   ],
-  rect_google_special: [
-    { label: "1–39 шт", price: 100 },
-    { label: "40+ шт", price: 80 }
+  "rect_google_special": [
+    {
+      "label": "1–39 шт",
+      "label_en": "1–39 pcs",
+      "price": 100,
+      "price_usd": 2.5
+    },
+    {
+      "label": "40+ шт",
+      "label_en": "40+ pcs",
+      "price": 80,
+      "price_usd": 2
+    }
   ]
 };
 
@@ -54,6 +94,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Square Google Reviews NFC Card (Blue & White)",
+    "description_en": "Most happy customers are willing to leave you a 5-star review, but they rarely bother opening Maps and searching for your business manually. This card removes every extra step: guests simply tap their smartphone at the counter or table, and your review page opens instantly. Recognizable Google colors build trust right away and multiply genuine customer reviews.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -90,6 +154,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Square Instagram NFC Card",
+    "description_en": "Turns everyday visitors into active Instagram followers without typing usernames or searching. While a guest waits for coffee, an order, or checkout at reception, a single tap opens your Instagram profile right inside the app. Perfect for growing followers, story mentions, and repeat sales.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -124,6 +212,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Square Instagram NFC Card with QR Code",
+    "description_en": "A versatile solution designed to engage every single guest. Some prefer tapping their phone, while others are used to scanning with their camera — both options are right in front of them. Looks sleek and modern in beauty salons, showrooms, coffee shops, and photo zones where clients frequently have their phones in hand.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker + QR code area"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   },
@@ -161,7 +273,32 @@ const PRODUCTS = [
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
     ],
-    "stockText": "Під замовлення"
+    "stockText": "Під замовлення",
+    "name_en": "Square Facebook NFC Card with QR Code",
+    "description_en": "A square Facebook NFC card with an additional QR code. Guests can either tap their smartphone on the card or scan the QR code with their camera — your Facebook page opens instantly for follows, likes, and reviews.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
+    ],
+    "stockText_en": "Made to order"
   },
   {
     "id": 5,
@@ -199,6 +336,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Square Google Reviews NFC Card (Black & White)",
+    "description_en": "Designed for interiors where clean style and minimalism come first. The high-contrast black-and-white finish blends seamlessly into your space, while bright golden stars and the Google icon immediately catch the eye. Helps steadily boost your Maps rating and outrank competitors in local search.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   },
@@ -240,6 +401,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Square Google Reviews NFC Card (Black)",
+    "description_en": "A premium dark edition that looks right at home on wooden, stone, or dark countertops in barbershops, restaurants, lounge bars, and studios. Resists visible smudges and works reliably for years with no batteries or setup — stick it once and let it grow your reputation every day.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -274,6 +459,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Square Google Reviews NFC Card with QR Code",
+    "description_en": "Combines the two easiest ways to leave a review on one sleek panel: an instant smartphone tap or a quick camera scan. You never miss a review — even if a guest has never used contactless tags before or keeps their phone in a thick wallet case.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker + QR code area"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   },
@@ -314,7 +523,32 @@ const PRODUCTS = [
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
     ],
-    "stockText": "Під замовлення"
+    "stockText": "Під замовлення",
+    "name_en": "Square Google Reviews NFC Card with QR Code (Black)",
+    "description_en": "A stylish black square Google Reviews NFC card with an additional QR code. Customers can either tap the card with their smartphone or point their camera at the QR code to immediately open your Google Maps rating window.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
+    ],
+    "stockText_en": "Made to order"
   },
   {
     "id": 9,
@@ -351,6 +585,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Square Google Reviews NFC Card (English Edition)",
+    "description_en": "The ideal choice for hotels, tourist venues, downtown restaurants, and businesses serving international guests. A clear English call-to-action immediately lets visitors know that one simple tap is all it takes to rate your service.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   },
@@ -391,7 +649,32 @@ const PRODUCTS = [
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
     ],
-    "stockText": "Під замовлення"
+    "stockText": "Під замовлення",
+    "name_en": "Square Instagram NFC Card (English Edition)",
+    "description_en": "An English-language square Instagram NFC card («Tap to follow us on Instagram»). Ideal for venues with international guests, tourists, hotels, coffee shops, and salons — a single tap opens your profile directly in the app without searching.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
+    ],
+    "stockText_en": "Made to order"
   },
   {
     "id": 3,
@@ -429,6 +712,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Square TikTok NFC Card",
+    "description_en": "Real, organic traffic for your TikTok straight from your physical location. When guests spot a stylish card on the counter or table, natural curiosity kicks in — one smartphone tap opens your TikTok account right in the app. Especially effective in coffee shops, barbershops, showrooms, salons, and youth venues.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -464,6 +771,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Square White Google Reviews NFC Card",
+    "description_en": "Our cleanest light design with zero clutter — just the recognizable Google emblem, five stars, and a concise prompt to share feedback. Fits effortlessly into bright interiors of clinics, dental offices, beauty studios, hotels, and modern offices.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 10 × 10 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "1 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   },
@@ -504,7 +835,32 @@ const PRODUCTS = [
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
     ],
-    "stockText": "Під замовлення"
+    "stockText": "Під замовлення",
+    "name_en": "Square Digital Menu NFC Card (Black)",
+    "description_en": "An elegant black square NFC card for instant access to your digital menu («Tap to view our menu»). Guests simply tap their phone at the table or bar counter and your menu opens immediately on screen — no apps required.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Square, 12 × 12 cm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "Durable 3 mm acrylic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
+    ],
+    "stockText_en": "Made to order"
   },
   {
     "id": 10,
@@ -542,6 +898,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Rectangular «We Appreciate Your Google Review» NFC Card",
+    "description_en": "The most cost-effective option for scaling across your entire venue: place a review tag not just at one counter, but on every table, next to every stylist's chair, in every room, or hand them out to waiters and couriers. Minimal cost, maximum customer reach at every touchpoint.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Rectangular, 86 × 54 mm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "1 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   },
@@ -582,6 +962,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Rectangular Instagram NFC Card",
+    "description_en": "A vibrant, compact card that works just as well mounted at the counter as it does in hand — making it easy to personally invite customers to follow your Instagram after a great purchase or service. The eye-catching signature design naturally invites a tap.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Rectangular, 86 × 54 mm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "1 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -621,7 +1025,32 @@ const PRODUCTS = [
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
     ],
-    "stockText": "Під замовлення"
+    "stockText": "Під замовлення",
+    "name_en": "Rectangular Instagram NFC Card (English Edition)",
+    "description_en": "A compact rectangular Instagram NFC card in English («Tap to follow us on Instagram»). Takes up minimal space at the register or table, looks sharp, and opens your Instagram account in a single tap to grow new followers.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Rectangular, 86 × 54 mm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "1 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
+    ],
+    "stockText_en": "Made to order"
   },
   {
     "id": 12,
@@ -660,6 +1089,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Rectangular Google Reviews NFC Card («Leave Us a Review»)",
+    "description_en": "A handy pocket and tabletop format with a clear 5-star focus. Easy to present with the check, slip into a bill folder, or mount beside the payment terminal where guests already have their unlocked phone in hand — the exact moment they are most likely to leave a review.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Rectangular, 86 × 54 mm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "1 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -697,6 +1150,30 @@ const PRODUCTS = [
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
       }
+    ],
+    "name_en": "Rectangular White Google Reviews NFC Card",
+    "description_en": "A clean, minimalist option for businesses that prefer uncluttered layouts. Takes up almost no space on a table or reception desk, looks neat, and instantly takes happy guests straight to your Google review page.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Rectangular, 86 × 54 mm with rounded corners"
+      },
+      {
+        "label": "Base material",
+        "value": "1 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
+      }
     ]
   },
   {
@@ -732,6 +1209,30 @@ const PRODUCTS = [
       {
         "label": "Кріплення ззаду",
         "value": "Двосторонній тонкий скотч 3M 9448A"
+      }
+    ],
+    "name_en": "Round Google Reviews NFC Card",
+    "description_en": "A distinctive circular shape with the vibrant signature Google ring that immediately stands out from standard rectangular signs and cards. Guests are visually drawn to tap their phone on it, making it a great fit for bar counters, coffee islands, and waiting tables.",
+    "specs_en": [
+      {
+        "label": "Shape & size",
+        "value": "Round, 9 cm diameter"
+      },
+      {
+        "label": "Base material",
+        "value": "2 mm PVC plastic"
+      },
+      {
+        "label": "Coating & print",
+        "value": "Laminated Oracal vinyl sticker"
+      },
+      {
+        "label": "Built-in chip",
+        "value": "NFC ISO 14443-4 (1000–8000 bytes)"
+      },
+      {
+        "label": "Back mounting",
+        "value": "3M 9448A thin double-sided tape"
       }
     ]
   }

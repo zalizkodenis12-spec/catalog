@@ -1,6 +1,72 @@
 (function () {
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
 
+  function resolveLanguage() {
+    const params = new URLSearchParams(window.location.search);
+    const urlLang = (params.get("lang") || "").toLowerCase();
+    if (urlLang === "en" || urlLang === "uk") {
+      try {
+        localStorage.setItem("dws_catalog_lang", urlLang);
+      } catch (e) {}
+      return urlLang;
+    }
+    try {
+      const saved = (localStorage.getItem("dws_catalog_lang") || "").toLowerCase();
+      if (saved === "en" || saved === "uk") return saved;
+    } catch (e) {}
+    return "uk";
+  }
+
+  const LANG = resolveLanguage();
+  const IS_EN = LANG === "en";
+
+  const UI_TEXT = IS_EN
+    ? {
+        pageTitle: "NFC Cards Catalog",
+        back: "Back",
+        tierLabel: "Select card quantity:",
+        descriptionHeading: "Description",
+        specsHeading: "Specifications",
+        inStock: "In stock",
+        outOfStock: "Out of stock",
+        photoWord: "Photo",
+        tierHint: (label) => `(quantity ${label})`,
+        formatCardPrice: (tier) => `$${formatUsd(tier.price_usd)} / pc`,
+        formatTierPrice: (tier) => `$${formatUsd(tier.price_usd)}/pc`,
+        tierRange: (tier) => tier.label_en || tier.label
+      }
+    : {
+        pageTitle: "Каталог NFC карток",
+        back: "Назад",
+        tierLabel: "Оберіть тираж карток:",
+        descriptionHeading: "Опис",
+        specsHeading: "Характеристики",
+        inStock: "Є в наявності",
+        outOfStock: "Немає в наявності",
+        photoWord: "Фото",
+        tierHint: (label) => `(тираж ${label})`,
+        formatCardPrice: (tier) => `${tier.price} грн / шт`,
+        formatTierPrice: (tier) => `${tier.price} грн/шт`,
+        tierRange: (tier) => tier.label
+      };
+
+  function formatUsd(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num)) return "0";
+    return Number.isInteger(num) ? String(num) : num.toFixed(2);
+  }
+
+  document.documentElement.lang = IS_EN ? "en" : "uk";
+  document.title = UI_TEXT.pageTitle;
+  const backBtnLabel = document.getElementById("back-btn-label");
+  const tierSelectorLabel = document.getElementById("tier-selector-label");
+  const descHeading = document.getElementById("desc-heading");
+  const specsHeading = document.getElementById("specs-heading");
+  if (backBtnLabel) backBtnLabel.textContent = UI_TEXT.back;
+  if (tierSelectorLabel) tierSelectorLabel.textContent = UI_TEXT.tierLabel;
+  if (descHeading) descHeading.textContent = UI_TEXT.descriptionHeading;
+  if (specsHeading) specsHeading.textContent = UI_TEXT.specsHeading;
+
   if (tg) {
     tg.ready();
     tg.expand();
@@ -68,8 +134,9 @@
 
     PRODUCTS.forEach((product) => {
       const tiers = getTiersForProduct(product);
-      const basePrice = tiers[0].price;
+      const firstTier = tiers[0];
       const firstImage = product.images && product.images.length > 0 ? product.images[0] : "";
+      const title = IS_EN && product.name_en ? product.name_en : product.name;
 
       const card = document.createElement("article");
       card.className = "product-card";
@@ -78,10 +145,10 @@
 
       card.innerHTML = `
         <div class="product-card-image-wrap">
-          <img class="product-card-image" src="${firstImage}" alt="${product.name}" loading="lazy" />
+          <img class="product-card-image" src="${firstImage}" alt="${title}" loading="lazy" />
         </div>
-        <h3 class="product-card-title">${product.name}</h3>
-        <div class="product-card-price">${basePrice} грн / шт</div>
+        <h3 class="product-card-title">${title}</h3>
+        <div class="product-card-price">${UI_TEXT.formatCardPrice(firstTier)}</div>
       `;
 
       card.addEventListener("click", () => {
@@ -111,17 +178,19 @@
     detailGallery.innerHTML = "";
     galleryDots.innerHTML = "";
 
+    const productTitle = IS_EN && product.name_en ? product.name_en : product.name;
+
     images.forEach((imgSrc, idx) => {
       const slide = document.createElement("div");
       slide.className = "gallery-slide";
-      slide.innerHTML = `<img src="${imgSrc}" alt="${product.name} — фото ${idx + 1}" />`;
+      slide.innerHTML = `<img src="${imgSrc}" alt="${productTitle} — ${UI_TEXT.photoWord} ${idx + 1}" />`;
       slide.addEventListener("click", () => openLightbox(idx));
       detailGallery.appendChild(slide);
 
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "gallery-dot" + (idx === 0 ? " active" : "");
-      dot.setAttribute("aria-label", `Фото ${idx + 1}`);
+      dot.setAttribute("aria-label", `${UI_TEXT.photoWord} ${idx + 1}`);
       dot.addEventListener("click", (e) => {
         e.stopPropagation();
         scrollToSlide(idx);
@@ -136,7 +205,7 @@
     updateGalleryIndicators(0);
 
     // 2. Назва
-    detailTitle.textContent = product.name;
+    detailTitle.textContent = productTitle;
 
     // 3. Ціна та вибір тиражу
     const tiers = getTiersForProduct(product);
@@ -144,8 +213,8 @@
 
     function selectTier(tierIndex, withHaptic) {
       const selected = tiers[tierIndex];
-      detailPrice.textContent = `${selected.price} грн / шт`;
-      detailTierHint.textContent = `(тираж ${selected.label})`;
+      detailPrice.textContent = UI_TEXT.formatCardPrice(selected);
+      detailTierHint.textContent = UI_TEXT.tierHint(UI_TEXT.tierRange(selected));
 
       const buttons = tierOptionsContainer.querySelectorAll(".tier-btn");
       buttons.forEach((btn, idx) => {
@@ -164,8 +233,8 @@
       btn.type = "button";
       btn.className = "tier-btn" + (idx === 0 ? " active" : "");
       btn.innerHTML = `
-        <span class="tier-btn-range">${tier.label}</span>
-        <span class="tier-btn-price">${tier.price} грн/шт</span>
+        <span class="tier-btn-range">${UI_TEXT.tierRange(tier)}</span>
+        <span class="tier-btn-price">${UI_TEXT.formatTierPrice(tier)}</span>
       `;
       btn.addEventListener("click", () => selectTier(idx, true));
       tierOptionsContainer.appendChild(btn);
@@ -174,11 +243,12 @@
     selectTier(0, false);
 
     // 4. Опис
-    detailDescription.textContent = product.description;
+    detailDescription.textContent = IS_EN && product.description_en ? product.description_en : product.description;
 
     // 5. Рівно 5 характеристик
     detailSpecs.innerHTML = "";
-    const fiveSpecs = (product.specs || []).slice(0, 5);
+    const specsSource = IS_EN && Array.isArray(product.specs_en) ? product.specs_en : (product.specs || []);
+    const fiveSpecs = specsSource.slice(0, 5);
     fiveSpecs.forEach((spec) => {
       const li = document.createElement("li");
       li.className = "spec-item";
@@ -190,12 +260,13 @@
     });
 
     // 6. Статус наявності в самому низу під характеристиками
-    if (product.stockText) {
-      detailStockBox.textContent = product.stockText;
+    const customStock = IS_EN ? (product.stockText_en || product.stockText) : product.stockText;
+    if (customStock) {
+      detailStockBox.textContent = customStock;
       detailStockBox.classList.toggle("out-of-stock", product.inStock === false);
     } else {
       const isInStock = product.inStock !== false;
-      detailStockBox.textContent = isInStock ? "Є в наявності" : "Немає в наявності";
+      detailStockBox.textContent = isInStock ? UI_TEXT.inStock : UI_TEXT.outOfStock;
       detailStockBox.classList.toggle("out-of-stock", !isInStock);
     }
 
